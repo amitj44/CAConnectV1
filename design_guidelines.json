@@ -1,0 +1,120 @@
+{
+  "theme": {
+    "mode": "light/dark toggle",
+    "primary_archetype": "Swiss & High-Contrast mixed with Old Money Tech",
+    "rationale": "For a professional Chartered Accountant marketplace, trust and authority are paramount. We use a deep forest green/ink base with warm ivory paper-like backgrounds to mimic traditional wealth, paired with high-contrast, modern brutalist grid layouts for clarity."
+  },
+  "typography": {
+    "headings": {
+      "family": "Cabinet Grotesk",
+      "weights": "Medium (500), Bold (700), Black (900)",
+      "usage": "Authoritative, tracking-tight, left-aligned for tension. Never center-aligned by default."
+    },
+    "body": {
+      "family": "IBM Plex Sans",
+      "weights": "Regular (400), Medium (500)",
+      "usage": "Clean, highly legible for dense data, forms, and financial figures."
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight",
+      "h3": "text-xl sm:text-2xl",
+      "h4": "text-lg sm:text-xl",
+      "body": "text-base",
+      "small": "text-sm uppercase tracking-[0.2em]"
+    }
+  },
+  "colors": {
+    "light": {
+      "background": "#FDFCF8",
+      "foreground": "#0A0F1C",
+      "primary": "#0A3B2E", 
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#E9E7E2",
+      "accent": "#C68735",
+      "muted": "#F3F1EC",
+      "border": "#E5E3DB"
+    },
+    "dark": {
+      "background": "#0A0F1C",
+      "foreground": "#FDFCF8",
+      "primary": "#125946",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#1A2235",
+      "accent": "#D4AF37",
+      "muted": "#151B2B",
+      "border": "#232D42"
+    },
+    "rules": [
+      "Tinted Grey Rule: Never use pure black (#000000) or pure grey (#808080). Always use the provided tinted hex codes.",
+      "Contrast Check: Ensure text over primary brand colors meets minimum 4.5:1 ratio.",
+      "Hover States: ALWAYS explicitly set text color on hover (e.g., hover:bg-primary-dark hover:text-white)."
+    ]
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing (2-3x normal). Use p-8 to p-12 for luxury feel. Containers with borders must have internal padding.",
+    "grids": {
+      "marketing": "Bento Grid Protocol Mode A (Asymmetry, wide gap-8 to gap-12, col-span-full to col-span-4 variations).",
+      "dashboard": "High Density Grid Mode B (grid-cols-1 md:grid-cols-4, tight gap-4, full height widgets)."
+    },
+    "surfaces": [
+      "Crystal Glass: Used for sticky nav/headers. bg-white/70 backdrop-blur-xl backdrop-saturate-150 border border-white/40 (adjust for dark mode).",
+      "Grid Borders: For dashboards, expose the skeleton with subtle border-b border-r.",
+      "Flat Cards: Dashboard cards should have flat backgrounds, 1px subtle border, no shadow by default, slight lift on hover."
+    ]
+  },
+  "components_and_interactions": {
+    "forms_and_modals": "ALWAYS use Shadcn components (Dialog, Select, Calendar, Input, Form) fully customized to match the brand. Never use native raw inputs for complex UI.",
+    "buttons": "Sharp edges or minimal radius (rounded-sm). Strong hover states with micro-interactions.",
+    "charts": "Shadcn Charts (Recharts). Use Line for financial trends, Bar for comparisons.",
+    "toasts": "Use Sonner for toast notifications.",
+    "icons": "Phosphor Icons (@phosphor-icons/react) for a premium crisp look."
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1623662346414-af98877cab19?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHw0fHxpbmRpYW4lMjBwcm9mZXNzaW9uYWwlMjBjb3Jwb3JhdGUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3ODc1OTkwMDF8MA&ixlib=rb-4.1.0&q=85",
+        "category": "CA Profile Placeholder Male",
+        "description": "Professional man, useful for CA profile mockup."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1598272209367-03a5b93de09d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBwcm9mZXNzaW9uYWwlMjBjb3Jwb3JhdGUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3ODc1OTkwMDF8MA&ixlib=rb-4.1.0&q=85",
+        "category": "CA Profile Placeholder Female",
+        "description": "Professional woman, useful for CA search results."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1554224154-26032ffc0d07?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwyfHxmaW5hbmNlJTIwdGF4JTIwZG9jdW1lbnRzJTIwYWNjb3VudGluZ3xlbnwwfHx8fDE3ODc1OTkwMDJ8MA&ixlib=rb-4.1.0&q=85",
+        "category": "Tax / Case Context",
+        "description": "Tax documents and phone, useful for case details or services hero."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1612831455359-970e23a1e4e9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwxfHx2aWRlbyUyMGNhbGwlMjBwcm9mZXNzaW9uYWx8ZW58MHx8fHwxNzg3NTk5MDAyfDA&ixlib=rb-4.1.0&q=85",
+        "category": "Video Consultation Room",
+        "description": "Video call context, to be used in the simulated consultation room mockup."
+      }
+    ]
+  },
+  "libraries": {
+    "motion": "framer-motion for micro-interactions and route transitions",
+    "icons": "yarn add @phosphor-icons/react",
+    "scrolling": "lenis for smooth scrolling on marketing pages"
+  },
+  "testing": {
+    "attributes": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case."
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Never center-align layouts by default; use left-alignment with asymmetrical grids to build visual tension.",
+    "Do not use generic 'Inter' for headings. Stick to Cabinet Grotesk for headings and IBM Plex Sans for body.",
+    "Implement the Glassmorphism rule precisely for headers: bg-white/70 (or black/60) with backdrop-blur-xl and a subtle 1px border. Never use 100% transparent headers.",
+    "Follow 'Mobile-First' rigidly: all images must be capped at max-h-[80vh] on mobile.",
+    "Always use the 'data-testid' attribute on buttons, links, and forms.",
+    "Don't add emoji characters for icons. Use Phosphor icons.",
+    "In dashboards, prioritize information density. Use the Grid Borders pattern for technical data-heavy sections.",
+    "Build a simulated Video Consultation room using the provided video call image, layered with custom UI controls (Mute, Video, End).",
+    "Ensure 'Old Money Tech' aesthetic: trust, authority, crisp spacing, and lack of generic 'startup slop' gradients.",
+    "DO NOT apply universal transitions like 'transition: all'. Apply specific transitions.",
+    "DO NOT center align the app container in the main css file.",
+    "Always use modern button styles, pill-shaped or sharp with interaction animations.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations."
+  ]
+}

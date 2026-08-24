@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 45 43% 98%;
+    --foreground: 222 48% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 48% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 48% 8%;
+    --primary: 162 71% 14%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 13% 90%;
+    --secondary-foreground: 162 71% 14%;
+    --muted: 43 26% 94%;
+    --muted-foreground: 222 12% 40%;
+    --accent: 34 58% 49%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 43 17% 87%;
+    --input: 43 17% 87%;
+    --ring: 162 71% 14%;
+    --radius: 0.4rem;
+    --chart-1: 162 71% 20%;
+    --chart-2: 34 58% 49%;
+    --chart-3: 197 37% 34%;
+    --chart-4: 43 60% 55%;
+    --chart-5: 222 30% 30%;
+  }
+  .dark {
+    --background: 222 48% 7%;
+    --foreground: 45 43% 98%;
+    --card: 222 40% 10%;
+    --card-foreground: 45 43% 98%;
+    --popover: 222 40% 10%;
+    --popover-foreground: 45 43% 98%;
+    --primary: 158 65% 21%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 30% 16%;
+    --secondary-foreground: 45 43% 98%;
+    --muted: 222 30% 14%;
+    --muted-foreground: 220 12% 62%;
+    --accent: 43 55% 52%;
+    --accent-foreground: 222 48% 7%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 25% 18%;
+    --input: 222 25% 18%;
+    --ring: 43 55% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: "Cabinet Grotesk", "IBM Plex Sans", sans-serif;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+}
+
+@layer components {
+  .glass {
+    background: hsl(var(--background) / 0.72);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-bottom: 1px solid hsl(var(--border) / 0.7);
+  }
+  .grid-lines {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .card-flat {
+    @apply bg-card border border-border rounded-md;
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+  .card-flat:hover {
+    @apply border-primary/40;
+    transform: translateY(-2px);
+  }
+  .mono {
+    font-family: "IBM Plex Mono", monospace;
+  }
+  .eyebrow {
+    @apply text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up { animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 hsl(var(--accent) / 0.5); }
+    70% { box-shadow: 0 0 0 10px hsl(var(--accent) / 0); }
+    100% { box-shadow: 0 0 0 0 hsl(var(--accent) / 0); }
+  }
+  .pulse-ring { animation: pulse-ring 1.8s infinite; }
+}
